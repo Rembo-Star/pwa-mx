@@ -1,0 +1,542 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Page Header */
+.page-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    z-index: 200;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.header-title h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.header-description {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.header-nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.nav-link {
+    font-size: 14px;
+    color: #4a90e2;
+    text-decoration: none;
+    padding: 4px 0;
+    transition: color 0.2s ease;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-link:hover {
+    color: #357abd;
+    text-decoration: underline;
+}
+
+.nav-link:active {
+    color: #2a5f8f;
+    transform: scale(0.98);
+}
+
+.nav-link:focus {
+    outline: 2px solid #4a90e2;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f5f5;
+    overflow: hidden;
+    /* Динамические отступы будут установлены через JS */
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Игровая панель управления */
+.game-controls-bar {
+    position: fixed;
+    top: 100px; /* Под header */
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 150;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.game-controls-bar .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100vw;
+    background-color: #ffffff;
+    touch-action: none;
+    /* Позиционирование будет установлено через JS */
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+    /* Предотвращаем скролл и зум */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+}
+
+.btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    background-color: #ffffff;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 48px; /* 48dp для Google Play */
+    min-width: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.btn:hover {
+    background-color: #f5f5f5;
+    border-color: #bbb;
+}
+
+.btn:active {
+    background-color: #e8e8e8;
+    transform: scale(0.95);
+    border-color: #999;
+    opacity: 0.9;
+}
+
+.btn:focus {
+    outline: 2px solid #4a90e2;
+    outline-offset: 2px;
+}
+
+.btn:focus:not(:focus-visible) {
+    outline: none;
+}
+
+#difficultySelect {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 35px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+    overflow: hidden; /* Предотвращает scroll */
+    touch-action: none; /* Блокирует жесты */
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.win-message {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.win-message h2 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+/* Page Footer */
+.page-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border-top: 1px solid #e0e0e0;
+    z-index: 200;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.footer-content p {
+    margin: 4px 0;
+}
+
+.footer-link {
+    color: #4a90e2;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: #357abd;
+    text-decoration: underline;
+}
+
+.footer-link:focus {
+    outline: 2px solid #4a90e2;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Очень маленькие экраны (320px и меньше) */
+@media (max-width: 320px) {
+    .header-content {
+        padding: 8px 10px;
+        gap: 6px;
+    }
+    
+    .header-title h1 {
+        font-size: 16px;
+        line-height: 1.1;
+    }
+    
+    .header-description {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+    
+    .header-nav {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    
+    .nav-link {
+        font-size: 11px;
+        padding: 2px 0;
+        min-height: 28px;
+    }
+    
+    .game-controls-bar {
+        height: 52px;
+        padding: 0 8px;
+    }
+    
+    .game-controls-bar .controls {
+        gap: 6px;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        min-height: 44px;
+        min-width: 70px;
+    }
+    
+    .footer-content {
+        padding: 8px 10px;
+        font-size: 10px;
+        line-height: 1.4;
+    }
+    
+    .win-message {
+        padding: 24px 16px;
+        margin: 16px;
+    }
+    
+    .win-message h2 {
+        font-size: 20px;
+        margin-bottom: 16px;
+    }
+}
+
+/* Маленькие телефоны (до 480px) */
+@media (min-width: 321px) and (max-width: 480px) {
+    .header-content {
+        padding: 10px 12px;
+    }
+    
+    .header-title h1 {
+        font-size: 18px;
+    }
+    
+    .header-description {
+        font-size: 13px;
+    }
+    
+    .header-nav {
+        gap: 12px;
+    }
+    
+    .nav-link {
+        font-size: 13px;
+        min-height: 32px;
+    }
+    
+    .game-controls-bar {
+        height: 56px;
+    }
+    
+    .game-controls-bar .controls {
+        gap: 8px;
+    }
+    
+    .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+        min-height: 48px;
+    }
+    
+    .footer-content {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+    
+    .win-message {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    .win-message h2 {
+        font-size: 24px;
+    }
+}
+
+/* Средние телефоны и маленькие планшеты (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .header-content {
+        padding: 12px 16px;
+    }
+    
+    .header-title h1 {
+        font-size: 20px;
+    }
+    
+    .header-description {
+        font-size: 14px;
+    }
+    
+    .game-controls-bar {
+        height: 60px;
+    }
+    
+    .btn {
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+    
+    .win-message {
+        padding: 35px 30px;
+    }
+}
+
+/* Планшеты (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .header-content {
+        padding: 14px 20px;
+    }
+    
+    .header-title h1 {
+        font-size: 22px;
+    }
+    
+    .game-controls-bar {
+        height: 64px;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+}
+
+/* Landscape orientation - маленькие экраны */
+@media (orientation: landscape) and (max-height: 500px) {
+    .header-content {
+        padding: 6px 12px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    
+    .header-title {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .header-title h1 {
+        font-size: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .header-description {
+        display: none; /* Скрываем описание в landscape на маленьких экранах */
+    }
+    
+    .header-nav {
+        margin-top: 0;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+    
+    .nav-link {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    
+    .game-controls-bar {
+        height: 48px;
+    }
+    
+    .btn {
+        padding: 8px 14px;
+        font-size: 13px;
+        min-height: 48px;
+    }
+    
+    .footer-content {
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+    
+    .footer-content p {
+        margin: 2px 0;
+    }
+}
+
+/* Landscape orientation - средние и большие экраны */
+@media (orientation: landscape) and (min-height: 501px) and (max-height: 700px) {
+    .header-content {
+        padding: 10px 16px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .header-description {
+        font-size: 13px;
+    }
+    
+    .game-controls-bar {
+        height: 56px;
+    }
+}
+
+/* Безопасные зоны для iPhone X и новее */
+@supports (padding: max(0px)) {
+    .page-header {
+        padding-top: max(12px, env(safe-area-inset-top));
+    }
+    
+    .page-footer {
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    
+    .game-controls-bar {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+    }
+}
+

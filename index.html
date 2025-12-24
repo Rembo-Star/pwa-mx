@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self';">
+    <title>PUZZL.PRO - Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header с навигацией -->
+    <header class="page-header">
+        <div class="header-content">
+            <div class="header-title">
+                <h1>Puzzl – Puzzle Game</h1>
+                <p class="header-description">Assemble the image by dragging puzzle pieces into place.</p>
+            </div>
+            <nav class="header-nav">
+                <a href="https://sites.google.com/view/puzzl-puzzle-game/privacy-policy" class="nav-link">Privacy Policy</a>
+                <a href="https://sites.google.com/view/puzzl-puzzle-game/terms-of-service" class="nav-link">Terms of Service</a>
+                <a href="https://sites.google.com/view/puzzl-puzzle-game/contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Игровая панель управления -->
+        <div class="game-controls-bar">
+            <div class="controls">
+                <select id="difficultySelect" class="btn" title="Выбор сложности" aria-label="Выбор сложности пазла">
+                    <option value="3">3×3</option>
+                    <option value="4">4×4</option>
+                </select>
+                <button id="restartBtn" class="btn" aria-label="Перезапустить игру">Restart</button>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="winOverlay" class="overlay hidden">
+            <div class="win-message">
+                <h2>Puzzle Completed!</h2>
+                <button id="restartWinBtn" class="btn" aria-label="Играть снова">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="footer-content">
+            <p>© Puzzl – Puzzle Game</p>
+            <p>No ads • No data collection</p>
+            <p>Contact: <a href="https://sites.google.com/view/puzzl-puzzle-game/contact" class="footer-link">support@puzzl.pro</a></p>
+        </div>
+    </footer>
+    
+    <script src="game.js"></script>
+    <script>
+        // Регистрация Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Определяем путь к Service Worker относительно текущей страницы
+                const swPath = window.location.pathname.includes('/game/') 
+                    ? '/game/service-worker.js' 
+                    : './service-worker.js';
+                
+                navigator.serviceWorker.register(swPath)
+                    .then(reg => {
+                        console.log('[SW] Service Worker registered:', reg.scope);
+                        // Проверяем обновления каждые 60 секунд
+                        setInterval(() => {
+                            reg.update();
+                        }, 60000);
+                    })
+                    .catch(err => {
+                        console.log('[SW] Service Worker registration failed:', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
+
